@@ -1,0 +1,25 @@
+[project]
+name = "gatewise"
+version = "0.1.0"
+description = "Decides which actions of an AI agent a person should approve first"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+gatewise = "gatewise.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gatewise"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

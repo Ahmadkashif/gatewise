@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>gatewise: when should an AI helper ask first?</title>
+<style>
+:root{--ink:#2a1f45;--soft:#625a7a;--road:#dedbea;--bg:#f4f2fa;--stop:#d4213d;--ok:#9b94b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Ubuntu,"Avenir Next",Candara,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:44px 28px 64px}h1,h2,p{margin:0}h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;font-weight:500;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.lead{max-width:64ch;margin-top:14px}h2{font-size:27px;font-weight:500;line-height:1.2;margin:56px 0 8px}h2+p{max-width:68ch;margin-bottom:18px}
+.ctl{position:sticky;top:0;z-index:2;background:var(--bg);padding:16px 0 12px;margin-top:26px;border-bottom:3px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:4px 36px;align-items:end}
+label{font-weight:500}input{width:100%;height:36px;accent-color:var(--stop);margin:0}input:focus-visible{outline:3px solid var(--stop);outline-offset:3px}
+.now{display:flex;gap:30px}.now p{font-size:15px;color:var(--soft);line-height:1.25;max-width:17ch}.now b{display:block;font-size:34px;font-weight:500;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.key{font-size:15px;color:var(--soft);margin:12px 0 4px;display:flex;gap:6px 22px;flex-wrap:wrap}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.lane{display:grid;grid-template-columns:190px 1fr 128px;gap:18px;align-items:center;padding:5px 0}.lane b{font-weight:500;display:block;line-height:1.25}.lane span{font-size:14px;color:var(--soft)}.lane .lim{font-size:16px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:44px;display:block}.axis{font-size:14px;color:var(--soft)}.axis div{position:relative;height:22px}.axis em{font-style:normal;position:absolute;transform:translateX(-50%)}
+table{border-collapse:collapse;width:100%}th,td{padding:11px 12px 11px 0;text-align:left;font-weight:400;border-bottom:1px solid #c9c4da;font-variant-numeric:tabular-nums}thead th{color:var(--soft);font-size:15px}.ours{font-weight:500}.ours th,.ours td{font-weight:700}
+.after{max-width:68ch;margin-top:16px}ul{padding-left:20px;max-width:70ch;margin:0}li{margin:9px 0}
+@media(max-width:720px){main{padding:30px 16px 48px}.ctl{grid-template-columns:1fr}.now{gap:18px;justify-content:space-between}.now b{font-size:27px}.now p{font-size:14px}.lane{grid-template-columns:1fr auto;gap:0 10px;padding:9px 0}.lane canvas,.lane>.ax{grid-column:1/-1;grid-row:2}.axis span:first-child,.axis span:last-child{display:none}thead{display:none}tr{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;border-bottom:1px solid #c9c4da}tr th{grid-column:1/-1}th,td{border:0;padding:2px 0}td:before{content:attr(data-label);display:block;font-size:13px;color:var(--soft);font-weight:400}}
+</style></head><body><main>
+<h1>When should an AI helper stop and ask a person?</h1>
+<p class=lead>Ask about everything and the helper saves nobody any time. Ask about nothing and one wrong refund goes through. gatewise reads what a helper did before, right and wrong, and sets a dollar limit for each kind of action.</p>
+<div class=ctl><div><label for=b>A person can check about <output id=bv></output> of actions</label><input id=b type=range min=0 max=18 value=3></div>
+<div class=now><p><b id=h></b>of the harm stopped</p><p><b id=r></b>of actions really checked</p><p><b id=w></b>of wrong actions stopped</p></div></div>
+<p class=key><span><i style="background:#d4213d"></i>Wrong action</span><span><i style="background:#9b94b5"></i>Right action</span><span>Everything to the right of a barrier waits for a person</span></p>
+<div id=lanes></div>
+<h2>Is it better than one simple limit?</h2>
+<p>Share of harm stopped when a person checks about 10%, 20%, 30% or 50% of actions. Harm is the money in wrong actions, counted at a quarter if the helper can undo it. Each gate was judged on tasks it had not learned from.</p>
+<table><thead><tr><th>Where the gate sits<th>10%<th>20%<th>30%<th>50%</thead><tbody>{{TABLE}}</tbody></table>
+<p class=after>It is far better than gating whole kinds of action. Against one dollar limit set from the same records, it is ahead when reviews are scarce: at 10%, the gain is between {{GAP10}} points. At 20% it is between {{GAP20}} points, which could be no gain at all. Adding details such as earlier errors or long conversations did not help.</p>
+<p class=after>The guess to avoid is a round number. A $100 limit on these records would send {{HUNDRED}} of actions to a person.</p>
+<h2>What to keep in mind</h2>
+<ul><li>The gate protects money. It does not find more mistakes: at the 20% setting it stops {{G20}} of the harm but only {{W20}} of wrong actions, because it lets small ones pass.</li>
+<li>The records are {{ACTIONS}} completed actions in {{SESSIONS}} practice sessions, where two AI helpers served simulated shop and airline customers. {{WRONG}} actions were wrong. No real customers or money were involved.</li>
+<li>Two values are our choice. An action the helper can put back counts for a quarter of its amount, and an action that moves no money counts as $25. If an action that can be undone counts for half or more, the gain over one dollar limit disappears.</li>
+<li>It assumes the person catches every wrong action shown to them. Real reviewers miss some.</li>
+<li>A gate cannot catch something the helper failed to do.</li>
+<li>The barriers use all the records. The three percentages come from tasks held back from learning.</li></ul>
+</main><script>
+const D={{DATA}},$=i=>document.getElementById(i),lo=Math.log(22),hi=Math.log(16000),X=v=>(Math.log(v)-lo)/(hi-lo),money=v=>'$'+v.toLocaleString('en-US');
+const box=$('lanes');D.lanes.forEach(l=>{const d=document.createElement('div');d.className='lane';d.innerHTML=`<div><b>${l.name}</b><span>${l.wrong} of ${l.dots.length} wrong${l.undo?', can be undone':''}</span></div><canvas aria-hidden="true"></canvas><div class=lim></div>`;box.append(d);l.c=d.children[1];l.t=d.children[2];
+let s=7;l.pts=l.dots.map(p=>{s=(s*16807)%2147483647;const y=s/2147483647;s=(s*16807)%2147483647;return[X(p[0])+(s/2147483647-.5)*.008,y,p[1]]}).sort((a,b)=>a[2]-b[2])});
+const ax=document.createElement('div');ax.className='lane axis';ax.innerHTML='<span></span><div class=ax>'+[25,100,500,2000,10000].map(v=>`<em style="left:${Math.max(3,X(v)*100)}%">${money(v)}</em>`).join('')+'</div><span></span>';box.append(ax);
+function draw(){const i=+$('b').value,p=D.curves.gatewise[i],f=x=>Math.round(x*100)+'%';$('bv').textContent=f(D.budgets[i]);$('h').textContent=f(p[1]);$('r').textContent=f(p[0]);$('w').textContent=f(p[2]);
+D.lanes.forEach(l=>{const c=l.c,k=devicePixelRatio||1,W=c.clientWidth,H=44;c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);const L=l.limits[i],x=L===null?2:L===0?0:X(L);
+g.fillStyle='#dedbea';g.fillRect(0,4,W,H-8);if(x<1){g.fillStyle='#fbd9de';g.fillRect(x*W,4,W-x*W,H-8)}
+l.pts.forEach(q=>{g.globalAlpha=q[2]?.85:.55;g.fillStyle=q[2]?'#d4213d':'#9b94b5';g.beginPath();g.arc(q[0]*W,9+q[1]*(H-18),q[2]?3:2.4,0,7);g.fill()});g.globalAlpha=1;
+if(x<1){const bx=Math.max(0,Math.min(W-6,x*W-3));for(let y=0;y<H;y+=8){g.fillStyle=(y/8)%2?'#fff':'#2a1f45';g.fillRect(bx,y,6,8)}}
+l.t.textContent=L===0?'Always ask':x>=1?'Never ask':'Ask from '+money(L)})}
+$('b').oninput=draw;addEventListener('resize',draw);draw();
+</script></body></html>

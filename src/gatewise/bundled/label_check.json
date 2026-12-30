@@ -1,0 +1,10 @@
+{
+ "sessions": 1980,
+ "sessions with a recorded state check": 1466,
+ "replay agrees with it": 1464,
+ "recorded right, but an action is marked wrong": 0,
+ "sessions ending in the wrong state": 856,
+ "of those, with at least one wrong action": 525,
+ "wrong actions in sessions ending in the right state": 0,
+ "sessions where only the spoken answer was recorded": 514
+}
